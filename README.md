@@ -24,8 +24,8 @@ conformance vectors every implementation passes. This version implements its ver
 
 ## Requirements
 
-- Go 1.26.10 or later (the two release lines Go supports, 1.26 from the patch release
-  `btcec/v2` v2.5.1 requires), on a **server**.
+- Go 1.26.12 or later (the two release lines Go supports: build with 1.26.12 or 1.27.5 at least,
+  which fix known vulnerabilities of the standard library), on a **server**.
 - A clock synchronized by NTP: invoices more than 5 minutes off the server's clock are refused.
 - An integration's secret key: the merchant creates the integration in the sattle.me app
   ("Integrations") and gives you its key, `sattleme_ck_…`.
@@ -33,7 +33,7 @@ conformance vectors every implementation passes. This version implements its ver
 ## Installing
 
 ```sh
-go get github.com/sattleme/checkout-go@v1.0.0
+go get github.com/sattleme/checkout-go@v1.0.1
 ```
 
 ```go
@@ -659,8 +659,8 @@ vectors; the invoices they store are the same JSON.
 | Module                                                          | Version  | Why                                                                                                                                         |
 | --------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `github.com/btcsuite/btcd/btcec/v2` (with its `schnorr` package) | v2.5.1   | secp256k1: BIP-340 signatures of Nostr events, x-only keys, and the ECDH of NIP-44 and of the declarations. The standard library has no secp256k1. |
-| `golang.org/x/crypto` (`chacha20`)                              | v0.59.0  | ChaCha20 of NIP-44 v2, which the standard library does not export.                                                                          |
-| `github.com/coder/websocket`                                    | v1.8.15  | The relays' and the explorer's WebSocket (the standard library has none): no redirect followed (a test proves it), no compression offered, a read limit of 1 MiB, its handshake bounded by the relay timeout and carrying the User-Agent, over an injectable HTTP transport. |
+| `golang.org/x/crypto` (`chacha20`)                              | v0.61.0  | ChaCha20 of NIP-44 v2, which the standard library does not export.                                                                          |
+| `github.com/coder/websocket`                                    | v1.8.16  | The relays' and the explorer's WebSocket (the standard library has none): no redirect followed (a test proves it), no compression offered, a read limit of 1 MiB, its handshake bounded by the relay timeout and carrying the User-Agent, over an injectable HTTP transport. |
 
 `btcec/v2` brings its own dependencies, pinned in `go.sum` like the others:
 `github.com/decred/dcrd/dcrec/secp256k1/v4` v4.4.1, the pure Go secp256k1 arithmetic that
@@ -670,12 +670,12 @@ and computes an ECDH, see [Security](#security)), and two packages it imports,
 v2.0.0 (hashes this package never uses). The tests check `btcec/v2` against BIP-340's own test
 vectors and the official NIP-44 vectors.
 
-`go.mod` also names `golang.org/x/sys` v0.50.0, which `golang.org/x/crypto`'s own `go.mod`
+`go.mod` also names `golang.org/x/sys` v0.51.0, which `golang.org/x/crypto`'s own `go.mod`
 requires. Its package `cpu` is built into this one on s390x and loong64 only, where ChaCha20 asks
 it whether the processor has vector instructions (unless built with the tag `purego`); on every
 other architecture, none of its packages is.
 
-Everything else is the standard library (Go 1.26.10 or later): HKDF (`crypto/hkdf`),
+Everything else is the standard library (Go 1.26.12 or later): HKDF (`crypto/hkdf`),
 HMAC-SHA256, the HTTP client (no redirect followed, an injectable transport, bounded bodies and
 whole-request timeouts), and the package's own JSON reader and writer (as SPEC.md §2 reads JSON:
 the last of members with one name, numbers as doubles, strict UTF-8). `go.sum` is committed, and `go mod verify` checks it

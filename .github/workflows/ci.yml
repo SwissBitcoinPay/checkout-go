@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # go.mod: Go 1.26.10 or later; the two release lines Go supports, at their latest patch.
+        # go.mod: Go 1.26.12 or later; the two release lines Go supports, at their latest patch.
         go: ["1.26.x", "1.27.x"]
     env:
       # The toolchain setup-go installed, never one go.mod would download.
@@ -49,6 +49,8 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ matrix.go }}
+          # The latest patch, never an older one the runner has cached.
+          check-latest: true
           cache: false
       # The race detector needs cgo, so a C compiler: the runner's when it has one, else Zig's
       # (a pinned release, its SHA-256 checked), installed without root.
