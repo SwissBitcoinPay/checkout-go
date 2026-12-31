@@ -6,6 +6,16 @@ All notable changes to `github.com/sattleme/checkout-go`. Versions follow
 A version is its tag on a commit of `main`: Go's module proxy serves that commit to whoever asks
 for the version, and nothing is uploaded anywhere.
 
+## 1.0.1
+
+- Go 1.26.12 or later: build with 1.26.12 or 1.27.5 at least, which fix vulnerabilities of the
+  standard library that the package's HTTP client reaches
+  ([GO-2026-7038](https://pkg.go.dev/vuln/GO-2026-7038),
+  [GO-2026-7049](https://pkg.go.dev/vuln/GO-2026-7049),
+  [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051),
+  [GO-2026-7052](https://pkg.go.dev/vuln/GO-2026-7052)).
+- `github.com/coder/websocket` v1.8.16 and `golang.org/x/crypto` v0.61.0.
+
 ## 1.0.0 - 2026-11-20
 
 First version. Follows version 1.0.0 of the specification

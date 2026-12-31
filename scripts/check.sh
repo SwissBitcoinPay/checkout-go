@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Every check of the repository, as the CI runs them: `scripts/check.sh` runs them all, in this
 # order; `scripts/check.sh <name>…` runs those named. The tools are pinned here, and run with the Go
-# toolchain on PATH (go.mod: Go 1.26.10 or later).
+# toolchain on PATH (go.mod: Go 1.26.12 or later).
 #
 #   spec    spec/ is the pinned copy of checkout-spec (spec/PIN.json), file for file
 #   format  every Go file is gofmt's
