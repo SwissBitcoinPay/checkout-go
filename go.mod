@@ -4,8 +4,8 @@ go 1.26.12
 
 require (
 	github.com/btcsuite/btcd/btcec/v2 v2.5.1
-	github.com/coder/websocket v1.8.16
-	golang.org/x/crypto v0.61.0
+	github.com/coder/websocket v1.8.17
+	golang.org/x/crypto v0.62.0
 )
 
 require (
